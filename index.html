@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>USA vs Paraguay · Match Day Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #002868;
+    --red: #BF0A30;
+    --gold: #C9A84C;
+    --light: #F5F5F0;
+    --card: #FFFFFF;
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: #E5E5E0;
+    --green-bg: #EAF5EA;
+    --green-text: #1B5E20;
+    --amber-bg: #FFF8E1;
+    --amber-text: #7D4E00;
+    --red-bg: #FDECEA;
+    --red-text: #B71C1C;
+    --blue-bg: #E8F0FE;
+    --blue-text: #1A237E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-stripe {
+    position: absolute;
+    top: 0; right: 0;
+    width: 180px; height: 100%;
+    background: var(--red);
+    clip-path: polygon(40px 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 0.9;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 28px 20px 24px;
+  }
+  .hero-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .hero-subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 20px;
+  }
+  .match-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .match-team { text-align: center; flex: 1; }
+  .match-flag { font-size: 32px; line-height: 1; display: block; margin-bottom: 4px; }
+  .match-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .match-center { text-align: center; }
+  .match-vs {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .match-info {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  .odds-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .odds-pill {
+    flex: 1;
+    text-align: center;
+    padding: 6px 4px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .odds-usa { background: rgba(201,168,76,0.25); color: var(--gold); border: 1px solid rgba(201,168,76,0.4); }
+  .odds-draw { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.15); }
+  .odds-par { background: rgba(191,10,48,0.25); color: #FF8A9A; border: 1px solid rgba(191,10,48,0.4); }
+  .seats-banner {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    display: flex;
+    gap: 16px;
+  }
+  .seat-item { flex: 1; }
+  .seat-who { font-size: 11px; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .seat-detail { font-size: 13px; color: #fff; font-weight: 500; margin-top: 2px; }
+
+  /* TABS */
+  .tabs-wrap {
+    background: var(--navy);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--red);
+  }
+  .tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    padding: 12px 14px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* CONTENT */
+  .content { padding: 20px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-head {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    margin-top: 24px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head:first-child { margin-top: 0; }
+
+  /* PLAYER CARDS */
+  .player-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .player-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .av-navy { background: var(--blue-bg); color: var(--navy); }
+  .av-red { background: var(--red-bg); color: var(--red); }
+  .av-green { background: var(--green-bg); color: var(--green-text); }
+  .av-gold { background: var(--amber-bg); color: var(--amber-text); }
+  .av-teal { background: #E0F2F1; color: #004D40; }
+  .av-purple { background: #EDE7F6; color: #4527A0; }
+  .player-name { font-weight: 600; font-size: 15px; color: var(--text); }
+  .player-club { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .player-desc { font-size: 13px; color: #444; margin-top: 6px; line-height: 1.5; }
+  .star-badge {
+    display: inline-block;
+    background: var(--amber-bg);
+    color: var(--amber-text);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-top: 6px;
+  }
+
+  /* DRAMA CARDS */
+  .drama-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-left: 4px solid;
+  }
+  .drama-card.fire { border-left-color: var(--red); }
+  .drama-card.amber { border-left-color: var(--gold); }
+  .drama-card.blue { border-left-color: var(--navy); }
+  .drama-title { font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .drama-text { font-size: 13px; color: #444; line-height: 1.55; }
+
+  /* STATS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat-box {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .stat-value { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 800; color: var(--navy); line-height: 1.1; margin: 4px 0; }
+  .stat-sub { font-size: 11px; color: var(--muted); }
+
+  /* PROB BARS */
+  .prob-section { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 10px; border: 1px solid var(--border); }
+  .prob-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .prob-row:last-child { margin-bottom: 0; }
+  .prob-label { font-size: 13px; font-weight: 500; width: 72px; flex-shrink: 0; color: var(--text); }
+  .prob-track { flex: 1; height: 8px; background: #F0F0EC; border-radius: 4px; overflow: hidden; }
+  .prob-fill { height: 100%; border-radius: 4px; }
+  .fill-navy { background: var(--navy); }
+  .fill-red { background: var(--red); }
+  .fill-gold { background: var(--gold); }
+  .prob-pct { font-size: 13px; font-weight: 600; color: var(--text); width: 32px; text-align: right; flex-shrink: 0; }
+
+  /* LOGISTICS */
+  .logistics-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .log-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: var(--blue-bg); }
+  .icon-green { background: var(--green-bg); }
+  .icon-amber { background: var(--amber-bg); }
+  .icon-red { background: var(--red-bg); }
+  .log-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .log-text { font-size: 13px; color: #444; line-height: 1.55; }
+
+  .alert-box {
+    background: var(--red-bg);
+    border: 1px solid #FFCDD2;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--red-text);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .pro-tip {
+    background: var(--green-bg);
+    border: 1px solid #A5D6A7;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--green-text);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .hotel-card {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 16px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .hotel-name { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: var(--gold); margin-bottom: 2px; }
+  .hotel-addr { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 12px; }
+  .hotel-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 13px; }
+  .hotel-row:last-child { border-bottom: none; }
+  .hotel-key { color: rgba(255,255,255,0.6); }
+  .hotel-val { color: #fff; font-weight: 500; text-align: right; }
+
+  /* MEDIA */
+  .media-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .media-type { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+  .media-name { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 3px; }
+  .media-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .media-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+  .badge-start { background: var(--navy); color: #fff; }
+  .badge-easy { background: var(--green-bg); color: var(--green-text); }
+  .badge-hype { background: var(--red-bg); color: var(--red-text); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--border); border-radius: 1px; }
+  .tl-item { position: relative; margin-bottom: 16px; }
+  .tl-dot { position: absolute; left: -25px; top: 3px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--card); }
+  .dot-navy { background: var(--navy); }
+  .dot-red { background: var(--red); }
+  .dot-gold { background: var(--gold); }
+  .dot-green { background: #4CAF50; }
+  .tl-time { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+  .tl-title { font-weight: 600; font-size: 14px; color: var(--text); }
+  .tl-desc { font-size: 13px; color: #555; margin-top: 2px; line-height: 1.5; }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* LINKS */
+  a.media-link { text-decoration: none; display: block; }
+  a.media-link .media-card { transition: border-color 0.15s, box-shadow 0.15s; cursor: pointer; }
+  a.media-link:hover .media-card { border-color: var(--navy); box-shadow: 0 2px 12px rgba(0,40,104,0.1); }
+  .link-arrow { color: var(--navy); font-size: 13px; }
+  .also-on { font-size: 11px; color: var(--muted); margin-top: 5px; }
+  .inline-link { color: var(--navy); text-decoration: underline; font-weight: 500; }
+  .inline-link:hover { color: var(--red); }
+
+  /* BOTTOM PADDING */
+  .bottom-pad { height: 40px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-inner">
+    <div class="hero-label">FIFA World Cup 2026 · Group D · Match 4</div>
+    <div class="hero-title">Match Day<br>Guide</div>
+    <div class="hero-subtitle">Everything you need for June 12 at SoFi Stadium</div>
+
+    <div class="match-card">
+      <div class="match-team">
+        <span class="match-flag">🇺🇸</span>
+        <div class="match-name">USA</div>
+      </div>
+      <div class="match-center">
+        <span class="match-vs">VS</span>
+        <div class="match-info">Friday June 12, 2026<br>6:00 PM PT · SoFi Stadium<br>Inglewood, CA</div>
+      </div>
+      <div class="match-team">
+        <span class="match-flag">🇵🇾</span>
+        <div class="match-name">Paraguay</div>
+      </div>
+    </div>
+
+    <div class="odds-row">
+      <div class="odds-pill odds-usa">🇺🇸 USA 54% fav</div>
+      <div class="odds-pill odds-draw">Draw 18%</div>
+      <div class="odds-pill odds-par">🇵🇾 PAR 28%</div>
+    </div>
+
+    <div class="seats-banner">
+      <div class="seat-item">
+        <div class="seat-who">Grant</div>
+        <div class="seat-detail">Block 204 · Row 3 · Seat 11</div>
+      </div>
+      <div class="seat-item">
+        <div class="seat-who">Garland</div>
+        <div class="seat-detail">Block 204 · Row 3 · Seat 12</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('team',this)">The Team</button>
+    <button class="tab" onclick="showTab('drama',this)">The Drama</button>
+    <button class="tab" onclick="showTab('outlook',this)">Match Outlook</button>
+    <button class="tab" onclick="showTab('stadium',this)">Stadium Guide</button>
+    <button class="tab" onclick="showTab('media',this)">Get Up To Speed</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- TEAM -->
+  <div id="sec-team" class="section active">
+    <div class="section-head">Your golden generation — key players</div>
+
+    <div class="player-card">
+      <div class="player-avatar av-navy">CP</div>
+      <div>
+        <div class="player-name">Christian Pulisic</div>
+        <div class="player-club">AC Milan · Forward · 84 caps · 32 goals</div>
+        <div class="player-desc">The star — think of him as the American Messi equivalent. The face of the team and everything runs through him. He plays for AC Milan in Italy's Serie A, one of the best clubs in the world. When he's on form, he's magical. Watch him closely.</div>
+        <div class="star-badge">⭐ The one to watch</div>
+      </div>
+    </div>
+
+    <div class="player-card">
+      <div class="player-avatar av-red">WM</div>
+      <div>
+        <div class="player-name">Weston McKennie</div>
+        <div class="player-club">Juventus · Midfielder</div>
+        <div class="player-desc">The engine of the team. Box-to-box midfielder at Juventus (Italy). Big personality, big moments. He's been in and out of Pochettino's plans but is crucial when at his best.</div>
+      </div>
+    </div>
+
+    <div class="player-card">
+      <div class="player-avatar av-green">TA</div>
+      <div>
+        <div class="player-name">Tyler Adams</div>
+        <div class="player-club">Bournemouth · Defensive Midfielder</div>
+        <div class="player-desc">The on-field general — think of him as the quarterback. He breaks up the opposition's attacks and keeps the team organized. One of the most respected Americans in European soccer.</div>
+      </div>
+    </div>
+
+    <div class="player-card">
+      <div class="player-avatar av-teal">AR</div>
+      <div>
+        <div class="player-name">Antonee Robinson</div>
+        <div class="player-club">Fulham · Left Back</div>
+        <div class="player-desc">One of the best left backs in the Premier League. He bombs forward constantly and creates chances. Electric going forward, and he'll be up and down the left side all game.</div>
+      </div>
+    </div>
+
+    <div class="player-card">
+      <div class="player-avatar av-gold">FB</div>
+      <div>
+        <div class="player-name">Folarin Balogun</div>
+        <div class="player-club">Monaco · Striker</div>
+        <div class="player-desc">Born in New York, grew up in England. Chose to play for the USA over England. Physical, fast, and dangerous in the box. Pulisic's partner up front and a real goal threat.</div>
+      </div>
+    </div>
+
+    <div class="player-card">
+      <div class="player-avatar av-purple">GR</div>
+      <div>
+        <div class="player-name">Gio Reyna</div>
+        <div class="player-club">Nottingham Forest · Midfielder</div>
+        <div class="player-desc">Son of USMNT legend Claudio Reyna. Controversial squad pick (more in the Drama tab). Technically the most gifted American — when he's on, he's electric. A name the crowd will cheer.</div>
+      </div>
+    </div>
+
+    <div class="section-head">Paraguay — don't sleep on them</div>
+
+    <div class="player-card">
+      <div class="player-avatar av-red">MA</div>
+      <div>
+        <div class="player-name">Miguel Almiron</div>
+        <div class="player-club">Newcastle United · Midfielder</div>
+        <div class="player-desc">Paraguay's most dangerous player. Premier League star — fast, direct, and lethal on the counter-attack. If USA gives up the ball carelessly, Almiron will punish them.</div>
+        <div class="star-badge">⚠️ The danger man</div>
+      </div>
+    </div>
+
+    <div class="player-card">
+      <div class="player-avatar av-navy">DG</div>
+      <div>
+        <div class="player-name">Diego Gomez</div>
+        <div class="player-club">Brighton · Midfielder</div>
+        <div class="player-desc">Young, creative, and technically excellent. Plays for Brighton in the Premier League. Paraguay's best chance of controlling the midfield against the US.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAMA -->
+  <div id="sec-drama" class="section">
+    <div class="section-head">What's going on behind the scenes</div>
+
+    <div class="drama-card fire">
+      <div class="drama-title">🔥 The coach situation</div>
+      <div class="drama-text">Mauricio Pochettino (Argentine — former Chelsea & Tottenham manager) was hired to lead the US into the World Cup. He's intense, demanding, and players describe him as a "strict father figure." But reports just broke that his agent has been talking to AC Milan about a job AFTER the World Cup — before the tournament even starts. Fans are furious, calling him a "lame duck coach." He denied meeting with Milan directly but didn't deny his agent was involved. Big cloud hanging over the team heading in.</div>
+    </div>
+
+    <div class="drama-card amber">
+      <div class="drama-title">⚡ The captain controversy</div>
+      <div class="drama-text">Pochettino named 38-year-old defender Tim Ream as captain instead of Christian Pulisic. Fans lost their minds. The prevailing view: Ream is a respected veteran but too old and slow to be starting. The most viral fan quote right now: "Hopefully he's wearing the armband from the bench." Will divide opinion all tournament.</div>
+    </div>
+
+    <div class="drama-card fire">
+      <div class="drama-title">😤 The Diego Luna snub</div>
+      <div class="drama-text">Fan favorite Diego Luna — a young, exciting midfielder with 17 caps and 4 goals — was widely expected to make the squad. Pochettino cut him with no public explanation. Still a massive sore subject with fans. Meanwhile Gio Reyna, who has had a stop-start career due to injuries and a famous falling out with the previous coach, made the cut. Controversial but exciting.</div>
+    </div>
+
+    <div class="drama-card blue">
+      <div class="drama-title">💬 Pulisic vs Pochettino tension</div>
+      <div class="drama-text">Pulisic and Pochettino have had very public disagreements. Pulisic is used to being THE guy — the best player on his team wherever he plays. Pochettino runs a collective system where no one is bigger than the team. It's created friction. Interesting dynamic to watch play out across the tournament — if it clicks, the US could go very deep.</div>
+    </div>
+
+    <div class="drama-card amber">
+      <div class="drama-title">🏥 Fitness concerns</div>
+      <div class="drama-text">Both Pulisic and Tyler Adams came into the tournament carrying fitness doubts. Both are expected to start on June 12 — but if either picks up an injury, the US squad depth is tested immediately. It's the biggest "what if" question heading into the opener.</div>
+    </div>
+  </div>
+
+  <!-- OUTLOOK -->
+  <div id="sec-outlook" class="section">
+    <div class="section-head">What the experts think</div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">USA win probability</div>
+        <div class="stat-value" style="color:var(--navy)">54%</div>
+        <div class="stat-sub">-115 moneyline favorite</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Paraguay win</div>
+        <div class="stat-value" style="color:var(--red)">28%</div>
+        <div class="stat-sub">+260 odds</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Draw probability</div>
+        <div class="stat-value" style="color:var(--gold)">18%</div>
+        <div class="stat-sub">+260 odds</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Last USA home WC</div>
+        <div class="stat-value" style="color:var(--navy)">1994</div>
+        <div class="stat-sub">32 years ago</div>
+      </div>
+    </div>
+
+    <div class="section-head">Win probability breakdown</div>
+    <div class="prob-section">
+      <div class="prob-row">
+        <div class="prob-label">🇺🇸 USA win</div>
+        <div class="prob-track"><div class="prob-fill fill-navy" style="width:54%"></div></div>
+        <div class="prob-pct">54%</div>
+      </div>
+      <div class="prob-row">
+        <div class="prob-label">🇵🇾 Paraguay</div>
+        <div class="prob-track"><div class="prob-fill fill-red" style="width:28%"></div></div>
+        <div class="prob-pct">28%</div>
+      </div>
+      <div class="prob-row">
+        <div class="prob-label">Draw</div>
+        <div class="prob-track"><div class="prob-fill fill-gold" style="width:18%"></div></div>
+        <div class="prob-pct">18%</div>
+      </div>
+    </div>
+
+    <div class="section-head">Key match factors</div>
+
+    <div class="logistics-card">
+      <div class="log-icon icon-blue">🏟️</div>
+      <div>
+        <div class="log-title">Home crowd advantage is massive</div>
+        <div class="log-text">70,000 screaming American fans — the first World Cup on home soil since 1994. That electric atmosphere gives the team a genuine lift. You'll feel it. This is a huge factor.</div>
+      </div>
+    </div>
+
+    <div class="logistics-card">
+      <div class="log-icon icon-amber">🛡️</div>
+      <div>
+        <div class="log-title">Paraguay are tough to break down</div>
+        <div class="log-text">Defensively very organized — Brazil only managed 1.5 expected goals against them in a recent qualifier. The US will need to be patient and clinical, not just rely on Pulisic magic.</div>
+      </div>
+    </div>
+
+    <div class="logistics-card">
+      <div class="log-icon icon-red">⚡</div>
+      <div>
+        <div class="log-title">Paraguay are dangerous on the counter</div>
+        <div class="log-text">With Almiron and Diego Gomez, Paraguay can hurt you quickly when they win the ball. The US defense needs to stay disciplined. If they give the ball away carelessly, it could be costly.</div>
+      </div>
+    </div>
+
+    <div class="logistics-card">
+      <div class="log-icon icon-green">🎯</div>
+      <div>
+        <div class="log-title">Most likely outcome</div>
+        <div class="log-text">Prediction markets favor a narrow USA win — 1-0 or 2-1. A 1-1 draw is the single most traded exact scoreline. Don't expect a goal-fest. Expect tension, passion, and a moment from Pulisic that brings the house down.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STADIUM -->
+  <div id="sec-stadium" class="section">
+    <div class="section-head">Your seats</div>
+    <div class="hotel-card">
+      <div class="hotel-name">Block 204 · Main Stand Left · Lower Tier</div>
+      <div class="hotel-addr">Pitch-side seats — one of the best views in the stadium</div>
+      <div class="hotel-row">
+        <span class="hotel-key">Grant's seat</span>
+        <span class="hotel-val">Row 3 · Seat 11 · Ticket #06012470961</span>
+      </div>
+      <div class="hotel-row">
+        <span class="hotel-key">Garland's seat</span>
+        <span class="hotel-val">Row 3 · Seat 12 · Ticket #06012470962</span>
+      </div>
+      <div class="hotel-row">
+        <span class="hotel-key">Tier</span>
+        <span class="hotel-val">Supporter Premier Tier</span>
+      </div>
+      <div class="hotel-row">
+        <span class="hotel-key">Face value</span>
+        <span class="hotel-val">$2,735 per ticket</span>
+      </div>
+    </div>
+
+    <div class="section-head">Match day timeline</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot dot-navy"></div>
+        <div class="tl-time">4:00 PM</div>
+        <div class="tl-title">Leave for SoFi Stadium</div>
+        <div class="tl-desc">Uber to Kareem Court (off W Century Blvd) or take the LA Metro Crenshaw/K Line. Allow extra time — traffic will be heavy.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-time">4:30 PM</div>
+        <div class="tl-title">Gates open</div>
+        <div class="tl-desc">Gates open 90 minutes before kickoff. Have your FIFA app QR code ready before you join the entry queue. Use west side gates for Block 204.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot dot-navy"></div>
+        <div class="tl-time">5:00 PM</div>
+        <div class="tl-title">Find your seats, explore</div>
+        <div class="tl-desc">Head straight to Block 204 first. Row 3 is close to the pitch — worth settling in early. Then grab food and drinks on the main concourse.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot dot-red"></div>
+        <div class="tl-time">6:00 PM</div>
+        <div class="tl-title">Kickoff — USA vs Paraguay</div>
+        <div class="tl-desc">Enjoy every second. You're in premium seats at the USA home opener. Soak it in.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-time">~8:00 PM</div>
+        <div class="tl-title">Final whistle</div>
+        <div class="tl-desc">Do NOT open Uber at the stadium. Walk at least 1 mile away first, then request your ride.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot dot-green"></div>
+        <div class="tl-time">~9:30 PM+</div>
+        <div class="tl-title">Check in at LAX Marriott</div>
+        <div class="tl-desc">Call the hotel before the match (310-641-5700) to confirm late arrival after 9 PM.</div>
+      </div>
+    </div>
+
+    <div class="section-head">Uber & getting around</div>
+
+    <div class="logistics-card">
+      <div class="log-icon icon-blue">🚗</div>
+      <div>
+        <div class="log-title">Pre-match Uber drop-off</div>
+        <div class="log-text">Search "Kareem Court SoFi Stadium" in Uber. Pre-match drop-off is relatively smooth — just expect traffic on W Century Blvd. Budget 30-45 mins from LAX area.</div>
+      </div>
+    </div>
+
+    <div class="logistics-card">
+      <div class="log-icon icon-red">⚠️</div>
+      <div>
+        <div class="log-title">Post-match Uber — critical warning</div>
+        <div class="log-text">70,000 fans exit at once. Cell towers overload. Uber surges to $150+ for rides that normally cost $25. Wait times hit 45+ minutes at Kareem Court.</div>
+        <div class="alert-box">🚨 Do NOT open Uber at the stadium. Walk at least 1 mile away from SoFi, then request your ride. Much cheaper and faster.</div>
+      </div>
+    </div>
+
+    <div class="logistics-card">
+      <div class="log-icon icon-green">🚇</div>
+      <div>
+        <div class="log-title">LA Metro — the smartest option</div>
+        <div class="log-text">Crenshaw/K Line stops near SoFi (Westchester/Veterans station) and connects to the LAX area where you're staying. No surge pricing. No traffic.</div>
+        <div class="pro-tip">💡 Pre-load the TAP app before the match so you don't queue at ticket machines after the game.</div>
+      </div>
+    </div>
+
+    <div class="section-head">Stadium essentials</div>
+
+    <div class="logistics-card">
+      <div class="log-icon icon-blue">📱</div>
+      <div>
+        <div class="log-title">Your ticket is digital only</div>
+        <div class="log-text">No physical tickets will arrive — it's all on the FIFA World Cup 2026 app. Download it now. Your QR code is in there. Have it pulled up before you reach the gate.</div>
+      </div>
+    </div>
+
+    <div class="logistics-card">
+      <div class="log-icon icon-amber">💳</div>
+      <div>
+        <div class="log-title">Cashless venue</div>
+        <div class="log-text">SoFi Stadium is 100% cashless. Cards and Apple Pay only. Cash-to-card kiosks are available inside if you need them. No cash accepted anywhere.</div>
+      </div>
+    </div>
+
+    <div class="logistics-card">
+      <div class="log-icon icon-blue">📲</div>
+      <div>
+        <div class="log-title">Download these apps before you go</div>
+        <div class="log-text">1. FIFA World Cup 2026 (your ticket) · 2. SoFi Stadium (in-venue navigation, food ordering) · 3. TAP (LA Metro) · 4. Uber (set up in advance)</div>
+      </div>
+    </div>
+
+    <div class="section-head">Your hotel — LA Airport Marriott</div>
+    <div class="hotel-card">
+      <div class="hotel-name">Los Angeles Airport Marriott</div>
+      <div class="hotel-addr">5855 W Century Blvd, Los Angeles, CA 90045</div>
+      <div class="hotel-row"><span class="hotel-key">Phone</span><span class="hotel-val">310-641-5700</span></div>
+      <div class="hotel-row"><span class="hotel-key">Check-in</span><span class="hotel-val">Fri June 12 after 4:00 PM</span></div>
+      <div class="hotel-row"><span class="hotel-key">Check-out</span><span class="hotel-val">Sat June 13 by 11:00 AM</span></div>
+      <div class="hotel-row"><span class="hotel-key">Priceline #</span><span class="hotel-val">347-600-733-95</span></div>
+      <div class="hotel-row"><span class="hotel-key">Conf. #s</span><span class="hotel-val">1005985250 · 1005985246</span></div>
+      <div class="hotel-row"><span class="hotel-key">Rooms</span><span class="hotel-val">2 separate rooms</span></div>
+    </div>
+    <div class="alert-box">⚠️ Call the hotel at 310-641-5700 on June 12 before heading to the stadium to flag your late arrival (after 9 PM). If you don't call, your reservation may be cancelled.</div>
+  </div>
+
+  <!-- MEDIA -->
+  <div id="sec-media" class="section">
+    <div class="section-head">Podcasts — tap to open</div>
+
+    <a href="https://podcasts.apple.com/us/podcast/alexi-lalas-state-of-the-union-podcast/id884363122" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--navy)">Podcast · Apple Podcasts</div>
+          <div class="media-name">Alexi Lalas: State of the Union <span class="link-arrow">↗</span></div>
+          <div class="media-desc">Fox Sports. The most passionate American soccer voice. Weekly USMNT news. Listen to the last 3 episodes to get fully current.</div>
+          <div class="also-on">Also on: <a href="https://open.spotify.com/show/4B944mg95qO7Pgq9AubBnl" target="_blank" class="inline-link">Spotify</a></div>
+        </div>
+        <span class="media-badge badge-start">Start here</span>
+      </div>
+    </a>
+
+    <a href="https://podcasts.apple.com/us/podcast/call-it-what-you-want-a-cbs-sports-golazo-network-podcast/id1614458454" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--navy)">Podcast · Apple Podcasts</div>
+          <div class="media-name">Call It What You Want <span class="link-arrow">↗</span></div>
+          <div class="media-desc">CBS Sports Golazo — Jimmy Conrad, Charlie Davies & Tony Meola. Three former USMNT players, very accessible for newcomers to the sport.</div>
+          <div class="also-on">Also on: <a href="https://open.spotify.com/show/6LUh6RZAy7WdZRSsUx2uyz" target="_blank" class="inline-link">Spotify</a></div>
+        </div>
+        <span class="media-badge badge-easy">Beginner</span>
+      </div>
+    </a>
+
+    <a href="https://www.siriusxm.com/content/the-best-soccer-show" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--navy)">Podcast · Apple Podcasts</div>
+          <div class="media-name">The Best Soccer Show <span class="link-arrow">↗</span></div>
+          <div class="media-desc">SiriusXM. Great for general American soccer culture and what fans are actually debating heading into the tournament.</div>
+          <div class="also-on">Also on: <a href="https://www.cbssports.com/podcasts/call-it-what-you-want/" target="_blank" class="inline-link">Spotify</a></div>
+        </div>
+        <span class="media-badge badge-easy">Beginner</span>
+      </div>
+    </a>
+
+    <div class="section-head">YouTube — tap to open</div>
+
+    <a href="https://www.youtube.com/results?search_query=USMNT+World+Cup+2026+squad+breakdown" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--green-text)">YouTube · Tap to open</div>
+          <div class="media-name">USMNT World Cup 2026 squad breakdown <span class="link-arrow">↗</span></div>
+          <div class="media-desc">CBS Sports and NBC Sports have excellent 20-30 min video explainers on the roster, tactics, and what to expect from the team.</div>
+        </div>
+        <span class="media-badge badge-start">Watch first</span>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/results?search_query=Christian+Pulisic+best+goals" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--green-text)">YouTube · Tap to open</div>
+          <div class="media-name">Christian Pulisic best goals <span class="link-arrow">↗</span></div>
+          <div class="media-desc">A highlight reel that will make you instantly understand the hype. You'll be excited to see him play live by the time it's done.</div>
+        </div>
+        <span class="media-badge badge-hype">Get hyped</span>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/results?search_query=USA+vs+Paraguay+2026+World+Cup+preview" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--green-text)">YouTube · Tap to open</div>
+          <div class="media-name">USA vs Paraguay 2026 preview <span class="link-arrow">↗</span></div>
+          <div class="media-desc">Multiple tactical breakdowns and match previews from ESPN, NBC Sports, and The Athletic published this week.</div>
+        </div>
+        <span class="media-badge badge-easy">Pre-match</span>
+      </div>
+    </a>
+
+    <div class="section-head">Articles — tap to read</div>
+
+    <a href="https://nbcsports.com/soccer/international/usmnt" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--amber-text)">Article · NBC Sports</div>
+          <div class="media-name">NBC Sports USMNT World Cup hub <span class="link-arrow">↗</span></div>
+          <div class="media-desc">Best ongoing news coverage — roster updates, injury news, match previews. Bookmark this one.</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://theathletic.com/soccer/us-soccer/" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--amber-text)">Article · The Athletic</div>
+          <div class="media-name">The Athletic — USMNT coverage <span class="link-arrow">↗</span></div>
+          <div class="media-desc">More in-depth analysis, player profiles, and behind-the-scenes reporting. Best long-form journalism on American soccer.</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://www.espn.com/soccer/team/_/id/660/united-states" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--amber-text)">Article · ESPN FC</div>
+          <div class="media-name">ESPN FC — USMNT news & previews <span class="link-arrow">↗</span></div>
+          <div class="media-desc">ESPN's full USMNT coverage hub — match previews, player news, and live tournament updates throughout June.</div>
+        </div>
+      </div>
+    </a>
+
+    <div class="section-head">The quick 30-min crash course</div>
+    <div class="logistics-card">
+      <div class="log-icon icon-blue">🎓</div>
+      <div>
+        <div class="log-title">If you only have 30 minutes</div>
+        <div class="log-text">1. <a href="https://www.youtube.com/results?search_query=Christian+Pulisic+best+goals" target="_blank" class="inline-link">Watch Pulisic highlights on YouTube</a> (10 mins) · 2. <a href="https://podcasts.apple.com/us/podcast/alexi-lalas-state-of-the-union-podcast/id884363122" target="_blank" class="inline-link">Listen to the latest Alexi Lalas episode</a> (20 mins). You'll arrive at the stadium knowing exactly who to watch and what's going on.</div>
+      </div>
+    </div>
+
+    <div class="section-head">🎬 Pre-World Cup Match Highlights — Watch Now</div>
+
+    <a href="https://www.youtube.com/watch?v=hNdTeeNCiG8" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--red)">YouTube · Official USMNT Highlights · May 31, 2026</div>
+          <div class="media-name">🇺🇸 USA 3–2 Senegal <span class="link-arrow">↗</span></div>
+          <div class="media-desc">Pulisic goal & assist, Balogun and Dest also score in a 5-goal thriller. The World Cup squad's first game together — a must watch to see what this team looks like in full flow.</div>
+          <div class="also-on">Also available: <a href="https://www.youtube.com/watch?v=dcb-CUb-JVs" target="_blank" class="inline-link">Extended highlights version</a> · <a href="https://www.youtube.com/watch?v=mHRMXd3mGRo" target="_blank" class="inline-link">Full match version</a></div>
+        </div>
+        <span class="media-badge badge-start">Watch first</span>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/results?search_query=USA+vs+Germany+June+6+2026+highlights+USMNT" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--red)">YouTube · June 6, 2026</div>
+          <div class="media-name">🇺🇸 USA vs Germany — Final Pre-WC Warm-Up <span class="link-arrow">↗</span></div>
+          <div class="media-desc">The USMNT's last game before the World Cup — played at Soldier Field, Chicago. Their final tune-up before Paraguay on June 12. Tap to search the latest highlights.</div>
+        </div>
+        <span class="media-badge badge-hype">Latest game</span>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/playlist?list=PLAEF8360D91FAF7BA" target="_blank" class="media-link">
+      <div class="media-card">
+        <div>
+          <div class="media-type" style="color:var(--red)">YouTube · Official US Soccer Playlist</div>
+          <div class="media-name">🇺🇸 All USMNT Match Highlights <span class="link-arrow">↗</span></div>
+          <div class="media-desc">The official US Soccer YouTube highlights playlist — every match in one place including Belgium (L 2-5), Portugal (L 0-2), Senegal (W 3-2) and all upcoming World Cup games.</div>
+        </div>
+        <span class="media-badge badge-easy">Full archive</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="bottom-pad"></div>
+</div>
+
+<script>
+function showTab(name, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
